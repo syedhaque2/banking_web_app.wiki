@@ -13,3 +13,20 @@ Wallet address and tokens within wallet are exposed by unique URLs; /wallet and 
 Client-Server Architecture; client sends request and API handles responses by accessing .db file.
 
 All results are given as formats compatible with JSON objects.
+
+# Features
+
+## Current
+
+The frontend shows what wallet is being shown and what tokens are being held. Simple calculations take place in javascript that will determine the wallets value and total value of each token being held:
+$$total=valueoftoken*amountoftoken$$
+
+## Future
+
+The app needs to allow different wallets to be accepted and then displayed:
+Root word -> wallet access
+
+Should allow transactions to take place, transaction window is already implemented into frontend:
+Specify recipient address -> specify amount of SOL to be sent -> deduct gas fees -> update tables
+ 
+

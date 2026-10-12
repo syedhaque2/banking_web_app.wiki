@@ -28,5 +28,9 @@ Root word -> wallet access
 
 Should allow transactions to take place, transaction window is already implemented into frontend:
 Specify recipient address -> specify amount of SOL to be sent -> deduct gas fees -> update tables
- 
 
+Allow a user to also swap between wallets and have an option to display overall holdings. 
+ 
+## In Progress
+
+Adding backend and database functions for changes when transferring funds.

@@ -1,6 +1,24 @@
 # Architecture
 Follows Representational State Transfer architecture. React UI makes HTTP requests to the FastAPI backend, which queries SQLite and returns JSON.
 
+# Solana Wallet App Architecture
+
+This diagram shows how the React frontend communicates with the FastAPI backend to retrieve wallet and token data.
+
+```mermaid
+flowchart TD
+    A["Developer starts FastAPI :8000 and Vite :5173"]
+    B["Browser loads React app"]
+    C["React requests /api/tokens and /api/wallet"]
+    D["Vite forwards requests to FastAPI<br/>Removes /api prefix"]
+    E["FastAPI queries mock_solana_wallet.db<br/>for the fixed wallet"]
+    F["FastAPI returns JSON"]
+    G["React updates wallet address and token display"]
+
+    A --> B --> C --> D --> E --> F --> G
+```
+
+
 ## Technology Stack
 The frontend uses React 19 with typescript, styling uses tailwind CSS 4. The frontend is served using Vite. The backend uses Python with FastAPI exposing API endpoints. The API reads portfolio data from mock_solana_wallet.db. Vite runs on port 5173 and proxies /api requests to port 8000. This is a temporary decision to aid in testing. 
 

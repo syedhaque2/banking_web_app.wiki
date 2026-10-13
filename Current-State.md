@@ -20,17 +20,38 @@ flowchart TD
 
 
 ## Technology Stack
-The frontend uses React 19 with typescript, styling uses tailwind CSS 4. The frontend is served using Vite. The backend uses Python with FastAPI exposing API endpoints. The API reads portfolio data from mock_solana_wallet.db. Vite runs on port 5173 and proxies /api requests to port 8000. This is a temporary decision to aid in testing. 
+
+The frontend uses:
+ - React 19 with typescript
+ - Tailwind CSS 4
+ - Served using Vite
+
+The backend uses 
+ - Python
+ - FastAPI exposing API endpoints
+ - reads portfolio data from mock_solana_wallet.db 
+
+Vite runs on port 5173 and proxies /api requests to port 8000. This is a temporary decision to aid in testing. 
 
 ## API Endpoints:
 - /api/wallet : fetches wallet address from mock_solana.db based on what address has been specified. Wallet is currently hardcoded, selecting different wallets is a feature still needing implementation. 
 - /api/tokens : fetches symbol, name, balance, value in usd and change in price from a table view. Wallet address here is also hardcoded still.
 
+### Sequence Diagrams
+
 ### Key entities: 
 Wallet address and tokens within wallet are exposed by unique URLs; /wallet and /tokens. Data format for representation uses JSON. 
 Client-Server Architecture; client sends request and API handles responses by accessing .db file.
 
+![alt](https://github.com/syedhaque2/banking_web_app/blob/main/notes/getTokensDiagram.drawio.svg)
+![alt](https://github.com/syedhaque2/banking_web_app/blob/main/notes/getWalletDiagram.drawio.svg)
+![alt](https://github.com/syedhaque2/banking_web_app/blob/main/notes/postSendDiagram.drawio.svg)
+
 All results are given as formats compatible with JSON objects.
+
+## Database entity relationship
+
+![alt](https://github.com/syedhaque2/banking_web_app/blob/main/notes/mermaid-diagram.png)
 
 # Features
 
